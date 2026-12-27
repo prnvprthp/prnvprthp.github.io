@@ -9,6 +9,15 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.2.2 · *26 Dec 2026*
+
+### Changed
+- Corrected the project descriptions so each one matches its case study: churn,
+  patient retention, Virginia public health, employment, Allegiant and Frontier.
+  The downloadable resume matches.
+
+---
+
 ## 1.2.1 · *26 Dec 2026*
 
 ### Changed

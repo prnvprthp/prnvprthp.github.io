@@ -16,6 +16,7 @@ const techTooltips: Record<string, string> = {
   "Brownian Motion": "Stochastic process modeling random movement, used in financial price simulation",
   "Simulation": "Monte Carlo method that runs thousands of random scenarios to estimate probability distributions",
   "SQL": "Structured query language for managing and querying relational databases",
+  "Alteryx": "Visual workflow tool for cleaning, joining, and preparing data",
   "Tableau": "Drag-and-drop BI tool for building interactive, shareable data dashboards",
   "Plotly": "Python library for interactive, browser-rendered charts and graphs",
   "Dash": "Python framework for building analytical web applications without JavaScript",
@@ -50,7 +51,7 @@ const projectCategories: Category[] = [
         industry: "Logistics & LTL Freight",
         tech: ["XGBoost", "SMOTE", "SHAP", "K-Means"],
         description:
-          "Developed a segment-specific churn prediction system using XGBoost to identify at-risk freight customers. Integrated SMOTE for class imbalance and SHAP for model explainability, achieving 87.9% combined recall. Identified Shipping Momentum as the dominant churn signal (61% explanatory power).",
+          "Developed a segment-specific churn prediction system using XGBoost to identify at-risk freight customers. Integrated SMOTE for class imbalance and SHAP for model explainability, achieving 87.9% combined recall. Identified Shipping Momentum as the dominant churn signal for high-volume accounts (61% of explanatory power).",
         pdf: "/pdfs/CustomerChurnModel.pdf",
         images: [
           "/project-images/churn-prediction_1.png",
@@ -63,7 +64,7 @@ const projectCategories: Category[] = [
         industry: "Healthcare",
         tech: ["R", "Tidyverse", "Predictive Modeling"],
         description:
-          "Developed a behavior-based churn prediction model with 81.3% sensitivity for healthcare providers. Leveraged Logistic Regression and Random Forest to identify depression and severity as primary churn drivers, enabling targeted proactive retention strategies.",
+          "Developed a behavior-based churn prediction model for a clinic in R using logistic regression, reaching 81.3% sensitivity. Linked moderate-severity conditions such as diabetes, depression, and substance abuse to higher patient churn, giving the clinic a starting point for targeted retention.",
         pdf: "/pdfs/Patient_Retention_Strategy_Final.pdf",
         images: [
           "/project-images/patient-retention_1.png",
@@ -91,9 +92,9 @@ const projectCategories: Category[] = [
       {
         title: "Virginia Public Health Infrastructure",
         industry: "Public Health & Policy",
-        tech: ["SQL", "Tableau", "Python"],
+        tech: ["SQL", "Alteryx", "Tableau"],
         description:
-          "Built a centralized SQL data warehouse to monitor statewide drug overdose trends. Integrated socioeconomic indicators from public census data to create interactive Tableau dashboards that guide proactive public health policy interventions.",
+          "Built a centralized SQL data warehouse for statewide drug overdose data, joined to county unemployment data and prepared in Alteryx. Created interactive Tableau dashboards that show overdose deaths by county and drug class, as a base for further public health research.",
         pdf: "/pdfs/Virginia_PublicHealth_Data_Infrastructure_Dashboard_Final.pdf",
         images: [
           "/project-images/public-health-dashboard_1.png",
@@ -106,7 +107,7 @@ const projectCategories: Category[] = [
         industry: "Economics & Labor Markets",
         tech: ["Plotly", "Dash", "FRED API"],
         description:
-          "An interactive analytics dashboard tracking industry headcounts and wage growth across North America using the FRED API. Presented to the MSBA Board of Advisors to demonstrate technical excellence in data storytelling and real-time visualization.",
+          "An interactive analytics dashboard tracking U.S. industry headcounts and average hourly wages using the FRED API, with a state-level employment map plus CPI and recession indicators for context. Presented to the MSBA Board of Advisors.",
         pdf: "/pdfs/Employment & Economic Trends Dashboard_Final.pdf",
         link: "https://ctba-final-team13.onrender.com",
         images: [
@@ -125,7 +126,7 @@ const projectCategories: Category[] = [
         industry: "Aviation & Travel",
         tech: ["TSLM", "R", "Time Series"],
         description:
-          "Performed time-series analysis on flight occupancy and ancillary passenger revenue using TSLM. Forecasted seasonal demand patterns to recommend regional market expansion opportunities and fleet utilization strategies for ultra-low-cost carriers.",
+          "Modeled Allegiant's load factor and average revenue per passenger with time-series regression in R, testing forecasts on held-out quarters. Found strong seasonality in revenue per passenger but none of significance in seats filled, which points to passenger growth as the route to higher revenue.",
         pdf: "/pdfs/Allegiant_Demand_Revenue_Forecasting_Final.pdf",
         images: [
           "/project-images/allegiant-forecast_1.png",
@@ -138,7 +139,7 @@ const projectCategories: Category[] = [
         industry: "Aviation & Operations",
         tech: ["R", "Data Cleaning", "Visualization"],
         description:
-          "Conducted an exhaustive operational audit of carrier delay trends across major U.S. airports. Identified systemic inefficiencies in turnaround times and airport-specific bottlenecks to recommend data-driven operational improvements.",
+          "Audited Frontier's flight delays by airport, by day, and against Southwest, the best performer on average delay. Identified the worst-performing airports and linked the March to July delay peak to delays chaining across consecutive flights.",
         pdf: "/pdfs/Airline Operational Audit_Final.pdf",
         images: [
           "/project-images/frontier-audit_1.png",
