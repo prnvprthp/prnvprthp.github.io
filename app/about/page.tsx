@@ -116,9 +116,8 @@ export default function AboutPage() {
             I'm now back with{" "}
             <span className="italic">INSILLION</span> as a{" "}
             <span className="font-semibold text-foreground">Product & Analytics SME</span>, based in
-            Charlottesville. The work sits where I like it: building customer-retention models for
-            enterprise clients and the go-to-market models that tell them which markets are actually
-            worth entering.
+            Charlottesville. I manage product and project work for our clients, work between teams, and
+            turn problem statements into defined projects and development tracks.
           </p>
         </div>
       </motion.div>

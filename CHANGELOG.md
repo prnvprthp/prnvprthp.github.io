@@ -9,6 +9,14 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.3.3 · *27 Dec 2026*
+
+### Fixed
+- The current INSILLION role now describes product and project work for clients, on the
+  Experience and About pages and in the downloadable resume.
+
+---
+
 ## 1.3.2 · *27 Dec 2026*
 
 ### Fixed

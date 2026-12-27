@@ -22,8 +22,9 @@ const experiences: Experience[] = [
     period: "Jul 2026 to Present",
     current: true,
     points: [
-      "Building and supporting analytical models for client customer-retention programs, translating behavioral and transactional data into targeted retention recommendations.",
-      "Developing go-to-market strategy models that support client expansion decisions, sizing market opportunity and competitive risk to guide prioritization.",
+      "Manage product and project work for Insillion's clients.",
+      "Turn problem statements into defined projects and development tracks.",
+      "Work between teams to take projects from the initial problem into development.",
     ],
   },
   {
