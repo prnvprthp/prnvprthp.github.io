@@ -9,6 +9,13 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.2.3 · *26 Dec 2026*
+
+### Changed
+- New contact email on the downloadable resume.
+
+---
+
 ## 1.2.2 · *26 Dec 2026*
 
 ### Changed
