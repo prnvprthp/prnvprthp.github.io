@@ -9,10 +9,10 @@ Shown in the "Apps & Digital Products" cards on `/interests`, and auto-cycled
 when an app has more than one.
 
 - **slug** must match the app's `slug` in `app/interests/InterestsClient.tsx`
-  (`kinship`, `flightsight`, `marquee`, `days`).
+  (`kinship`, `flightsight`, `marquee`, `days`, `lift`, `squawk`, `faraway`, `abode`).
 - **n** is the cycle order, starting at 1 (`-1`, `-2`, `-3`, …).
 - **ext**: `png`, `jpg`, `jpeg`, or `webp`.
-- 1 image → static · 2+ → crossfade carousel with dots · none → app icon.
+- 1 image → static · 2+ → crossfade carousel with dots · none → app icon (`public/app-icons`).
 
 ```
 marquee-1.png  marquee-2.png        days-1.png  days-2.png  days-3.png

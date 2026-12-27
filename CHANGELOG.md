@@ -9,6 +9,19 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.3.0 · *27 Dec 2026*
+
+### Added
+- Interests now lists every Potato Project: Lift, Squawk, Faraway and Abode as full
+  cards, and Storied, Kept, Turnstile, Tankful and Spent under a new "In the Oven"
+  section, with a link to the hub.
+
+### Fixed
+- The Marquee card pointed at an address that asked visitors to sign in to Vercel. It
+  now opens the app.
+
+---
+
 ## 1.2.4 · *26 Dec 2026*
 
 ### Changed

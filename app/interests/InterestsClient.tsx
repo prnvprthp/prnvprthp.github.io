@@ -3,17 +3,29 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { NextPage } from '@/app/components/NextPage';
-import { Users, PlaneTakeoff, Clapperboard, CalendarDays, Camera, type LucideIcon } from 'lucide-react';
+import { 
+  Users, PlaneTakeoff, Clapperboard, CalendarDays, Camera, Dumbbell, Radar, Webcam, House,
+  BookOpen, NotebookPen, TrainFront, Fuel, ReceiptText, type LucideIcon,
+ } from 'lucide-react';
 
 type AppItem = {
   title: string;
   slug: string;
   icon: LucideIcon;
+  /** App icon shown in the preview panel until there are screenshots. */
+  art?: string;
   tag: string;
   description: string;
   href: string;
   cta: string;
   comingSoon?: boolean;
+};
+
+type UpcomingItem = {
+  title: string;
+  slug: string;
+  icon: LucideIcon;
+  description: string;
 };
 
 type CreativeItem = {
@@ -26,6 +38,9 @@ type CreativeItem = {
   comingSoon?: boolean;
 };
 
+const HUB_URL = "https://prnvprthp.github.io/potato-projects";
+
+// Keep in step with potato-projects/lib/projects.ts.
 const apps: AppItem[] = [
   {
     title: "Kinship",
@@ -44,7 +59,7 @@ const apps: AppItem[] = [
     tag: "Travel · Flight Archive · Aviation",
     description:
       "A beautifully designed archive of trips rendered as digital boarding passes, inspired by Flighty and App in the Air. Tracks stats and surfaces insights about the airlines, aircraft, and routes you've flown. A personal logbook that actually looks good.",
-    href: "http://flightsight-gamma.vercel.app",
+    href: "https://flightsight-gamma.vercel.app",
     cta: "VISIT SITE",
   },
   {
@@ -54,7 +69,7 @@ const apps: AppItem[] = [
     tag: "Film Tracking · Collections · Ratings",
     description:
       "A personal movie-tracking app where you search for any film, add it to your collection, and rate it with elegant poster cards. Built with a cinema-stub aesthetic and a clean, minimal UI.",
-    href: "https://marquee-prnvprthps-projects.vercel.app",
+    href: "https://marquee-inky.vercel.app",
     cta: "VISIT SITE",
   },
   {
@@ -67,6 +82,59 @@ const apps: AppItem[] = [
     href: "https://days-track.vercel.app",
     cta: "VISIT SITE",
   },
+  {
+    title: "Lift",
+    slug: "lift",
+    icon: Dumbbell,
+    art: "/app-icons/lift.svg",
+    tag: "Fitness · Workout Log · Progress",
+    description:
+      "A gym tracker that stays out of the way. Start a workout, pick from a built-in exercise library, and log sets with quick plus and minus controls. Any past session can be reopened and edited inline.",
+    href: "https://lift-spirit.vercel.app",
+    cta: "VISIT SITE",
+  },
+  {
+    title: "Squawk",
+    slug: "squawk",
+    icon: Radar,
+    art: "/app-icons/squawk.svg",
+    tag: "Aviation · Live Radar · macOS, Windows, Fire TV",
+    description:
+      "The planes overhead on a retro radar that lives in the menu bar or system tray, with a matching screensaver. Point it at any city or airport, or follow a single flight on a world map. Runs on open ADS-B data.",
+    href: `${HUB_URL}/projects/squawk`,
+    cta: "VIEW & DOWNLOAD",
+  },
+  {
+    title: "Faraway",
+    slug: "faraway",
+    icon: Webcam,
+    art: "/app-icons/faraway.svg",
+    tag: "Live Cameras · Screensaver · macOS, Fire TV",
+    description:
+      "A live wall of famous places around the world, from Times Square to a waterhole in Kenya. Every view is hand-picked, and places sit out when it's dark there.",
+    href: `${HUB_URL}/projects/faraway`,
+    cta: "VIEW & DOWNLOAD",
+  },
+  {
+    title: "Abode",
+    slug: "abode",
+    icon: House,
+    art: "/app-icons/abode.svg",
+    tag: "Architecture · 3D Design · Mapping",
+    description:
+      "Design a house on a real plot. Drop a pin to pull in the terrain and nearest road, then draw the walls, stairs, and roof and walk through the result. Includes optional Vastu checks and exports a PDF drawing set.",
+    href: "https://abode-home.vercel.app",
+    cta: "VISIT SITE",
+  },
+];
+
+/** Not released yet. Each links to its page on the Potato Projects hub. */
+const upcoming: UpcomingItem[] = [
+  { title: "Storied", slug: "storied", icon: BookOpen, description: "A gentle way to capture a life story, one question at a time." },
+  { title: "Kept", slug: "kept", icon: NotebookPen, description: "A calm, private journal, written by hand or by keyboard." },
+  { title: "Turnstile", slug: "turnstile", icon: TrainFront, description: "Live trains gliding across a clean transit diagram in the menu bar." },
+  { title: "Tankful", slug: "tankful", icon: Fuel, description: "Where to stop for gas on a road trip, and how much to buy at each one." },
+  { title: "Spent", slug: "spent", icon: ReceiptText, description: "Tracks where the money went, and works out who owes who." },
 ];
 
 const creativeItems: CreativeItem[] = [
@@ -83,7 +151,7 @@ const creativeItems: CreativeItem[] = [
 
 /**
  * Auto-cycling preview panel: crossfades through one or more screenshots.
- * - 0 images → falls back to the app's icon.
+ * - 0 images → falls back to the app's icon art, then its line icon.
  * - 1 image  → shown statically (no cycling, no dots).
  * - 2+ images → fades on a timer (paused when the user prefers reduced motion).
  * The per-card `index` slightly desyncs the timers so cards don't all flip at once.
@@ -91,11 +159,13 @@ const creativeItems: CreativeItem[] = [
 function ProjectPreview({
   images,
   Icon,
+  art,
   title,
   index,
 }: {
   images: string[];
   Icon: LucideIcon;
+  art?: string;
   title: string;
   index: number;
 }) {
@@ -111,7 +181,11 @@ function ProjectPreview({
   if (images.length === 0) {
     return (
       <div className="absolute inset-0 flex items-center justify-center">
-        <Icon className="size-12 text-accent/30" strokeWidth={1.5} />
+        {art ? (
+          <img src={art} alt="" className="size-20 md:size-24" />
+        ) : (
+          <Icon className="size-12 text-accent/30" strokeWidth={1.5} />
+        )}
       </div>
     );
   }
@@ -180,6 +254,7 @@ export function InterestsClient({ imagesBySlug }: { imagesBySlug: Record<string,
                     <ProjectPreview
                       images={imagesBySlug[item.slug] ?? []}
                       Icon={Icon}
+                      art={item.art}
                       title={item.title}
                       index={i}
                     />
@@ -236,6 +311,48 @@ export function InterestsClient({ imagesBySlug }: { imagesBySlug: Record<string,
               );
             })}
           </div>
+        </motion.section>
+
+        {/* ── In the Oven ── */}
+        <motion.section
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.4 }}
+        >
+          <h2 className="text-xs uppercase tracking-[0.2em] text-accent font-bold mb-8 border-b border-border pb-2">
+            In the Oven
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {upcoming.map(({ title, slug, icon: Icon, description }) => (
+              <a
+                key={slug}
+                href={`${HUB_URL}/projects/${slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col p-5 bg-muted/40 border border-border rounded-2xl hover:border-secondary-accent transition-colors"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="shrink-0 w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+                    <Icon className="size-5 text-accent" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="text-base font-bold text-foreground group-hover:text-secondary-accent transition-colors">
+                    {title}
+                  </h3>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+              </a>
+            ))}
+          </div>
+          <a
+            href={HUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 inline-flex items-center gap-1.5 py-2 text-xs font-bold text-muted-foreground hover:text-secondary-accent transition-colors"
+          >
+            SEE ALL POTATO PROJECTS
+            <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
+          </a>
         </motion.section>
 
         {/* ── Creative Pursuits ── */}
