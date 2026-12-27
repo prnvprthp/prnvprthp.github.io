@@ -9,6 +9,14 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.2.4 · *26 Dec 2026*
+
+### Changed
+- Let's Connect now lists two emails: one for hiring, matching the resume, and one for
+  everything else.
+
+---
+
 ## 1.2.3 · *26 Dec 2026*
 
 ### Changed

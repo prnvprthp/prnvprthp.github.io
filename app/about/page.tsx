@@ -173,10 +173,16 @@ export default function AboutPage() {
             LinkedIn →
           </a>
           <a
+            href="mailto:pranav.prathap348@gmail.com"
+            className="px-6 py-2.5 rounded-full border border-border text-muted-foreground font-bold text-sm hover:text-foreground hover:border-foreground/30 transition-all"
+          >
+            Hiring: pranav.prathap348@gmail.com
+          </a>
+          <a
             href="mailto:prnvprthp@gmail.com"
             className="px-6 py-2.5 rounded-full border border-border text-muted-foreground font-bold text-sm hover:text-foreground hover:border-foreground/30 transition-all"
           >
-            prnvprthp@gmail.com
+            General: prnvprthp@gmail.com
           </a>
         </div>
       </motion.div>
