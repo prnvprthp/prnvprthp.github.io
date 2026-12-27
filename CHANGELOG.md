@@ -9,6 +9,14 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.3.2 · *27 Dec 2026*
+
+### Fixed
+- Investment Risk & Monte Carlo now lists R, the language it was written in, and
+  describes Bitcoin's price volatility rather than portfolio volatility.
+
+---
+
 ## 1.3.1 · *27 Dec 2026*
 
 ### Changed

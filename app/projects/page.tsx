@@ -12,7 +12,6 @@ const techTooltips: Record<string, string> = {
   "R": "Statistical programming language built for data analysis and research",
   "Tidyverse": "Suite of R packages for clean, readable data manipulation and visualization",
   "Predictive Modeling": "Statistical techniques that forecast future outcomes from historical patterns",
-  "Python": "Primary language for data science, with a rich ecosystem of ML and analytics libraries",
   "Brownian Motion": "Stochastic process modeling random movement, used in financial price simulation",
   "Simulation": "Monte Carlo method that runs thousands of random scenarios to estimate probability distributions",
   "SQL": "Structured query language for managing and querying relational databases",
@@ -77,9 +76,9 @@ const projectCategories: Category[] = [
       {
         title: "Investment Risk & Monte Carlo",
         industry: "Finance & Aviation",
-        tech: ["Python", "Brownian Motion", "Simulation"],
+        tech: ["R", "Brownian Motion", "Simulation"],
         description:
-          "Optimized overbooking strategies for Alaska Airlines through probabilistic modeling and simulated Bitcoin price fluctuations using Geometric Brownian Motion to assess tail-end investment risks and portfolio volatility.",
+          "Optimized overbooking strategies for Alaska Airlines through probabilistic modeling and simulated Bitcoin price fluctuations using Geometric Brownian Motion to assess tail-end investment risks and price volatility.",
         pdf: "/pdfs/Investment_Risk_Probability_Modeling_Final.pdf",
         images: [
           "/project-images/monte-carlo_1.png",
