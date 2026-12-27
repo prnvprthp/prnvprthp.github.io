@@ -41,7 +41,7 @@ const experiences: Experience[] = [
   {
     company: "INSILLION",
     companyHref: "https://insillion.com",
-    role: "Product Marketing & Management",
+    role: "Product Marketing Strategy and Management",
     period: "Feb 2023 to Jul 2025",
     points: [
       "Built predictive fit/gap models assessing market risk, competition, and adoption trends to inform global expansion strategy and product-market fit.",
@@ -57,7 +57,7 @@ const experiences: Experience[] = [
   {
     company: "Anheuser-Busch InBev",
     companyHref: "https://www.anheuser-busch.com",
-    role: "Research Analyst",
+    role: "Research Analyst Intern",
     period: "Aug 2021 to Jan 2022",
     points: [
       "Identified critical internal workflow inefficiencies within the Beer-Garage division and delivered data-driven improvements that optimized operational throughput.",

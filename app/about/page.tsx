@@ -92,7 +92,7 @@ export default function AboutPage() {
           <p>
             Before that, at{" "}
             <span className="italic">Anheuser-Busch InBev</span>, I worked as a
-            Research Analyst inside the Beer-Garage division, where I tracked down operational
+            Research Analyst Intern inside the Beer-Garage division, where I tracked down operational
             inefficiencies and led{" "}
             <span className="font-semibold text-foreground">international pilot rollouts across Europe and Sub-Saharan Africa</span>.
             That experience taught me what "move fast" actually means when the stakes are

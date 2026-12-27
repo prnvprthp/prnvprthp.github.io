@@ -9,6 +9,16 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.3.1 · *27 Dec 2026*
+
+### Changed
+- Churn, patient retention, Virginia public health and employment dashboard are now
+  labelled as team projects, on the site and in the downloadable resume.
+- The first INSILLION role is now titled Product Marketing Strategy and Management, and
+  the Anheuser-Busch InBev role is Research Analyst Intern. The resume matches.
+
+---
+
 ## 1.3.0 · *27 Dec 2026*
 
 ### Added

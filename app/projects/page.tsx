@@ -30,6 +30,7 @@ const techTooltips: Record<string, string> = {
 type Project = {
   title: string;
   industry: string;
+  team?: boolean;
   tech: string[];
   description: string;
   pdf?: string;
@@ -49,6 +50,7 @@ const projectCategories: Category[] = [
       {
         title: "B2B Customer Churn Prediction",
         industry: "Logistics & LTL Freight",
+        team: true,
         tech: ["XGBoost", "SMOTE", "SHAP", "K-Means"],
         description:
           "Developed a segment-specific churn prediction system using XGBoost to identify at-risk freight customers. Integrated SMOTE for class imbalance and SHAP for model explainability, achieving 87.9% combined recall. Identified Shipping Momentum as the dominant churn signal for high-volume accounts (61% of explanatory power).",
@@ -62,6 +64,7 @@ const projectCategories: Category[] = [
       {
         title: "Patient Retention Strategy",
         industry: "Healthcare",
+        team: true,
         tech: ["R", "Tidyverse", "Predictive Modeling"],
         description:
           "Developed a behavior-based churn prediction model for a clinic in R using logistic regression, reaching 81.3% sensitivity. Linked moderate-severity conditions such as diabetes, depression, and substance abuse to higher patient churn, giving the clinic a starting point for targeted retention.",
@@ -92,6 +95,7 @@ const projectCategories: Category[] = [
       {
         title: "Virginia Public Health Infrastructure",
         industry: "Public Health & Policy",
+        team: true,
         tech: ["SQL", "Alteryx", "Tableau"],
         description:
           "Built a centralized SQL data warehouse for statewide drug overdose data, joined to county unemployment data and prepared in Alteryx. Created interactive Tableau dashboards that show overdose deaths by county and drug class, as a base for further public health research.",
@@ -105,6 +109,7 @@ const projectCategories: Category[] = [
       {
         title: "Employment & Economic Trends",
         industry: "Economics & Labor Markets",
+        team: true,
         tech: ["Plotly", "Dash", "FRED API"],
         description:
           "An interactive analytics dashboard tracking U.S. industry headcounts and average hourly wages using the FRED API, with a state-level employment map plus CPI and recession indicators for context. Presented to the MSBA Board of Advisors.",
@@ -258,6 +263,7 @@ export default function ProjectsPage() {
                     {/* Industry label */}
                     <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-3">
                       {project.industry}
+                      {project.team && " · Team Project"}
                     </p>
 
                     {/* Tech tags */}
