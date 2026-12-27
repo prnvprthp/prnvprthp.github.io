@@ -42,7 +42,7 @@ const experiences: Experience[] = [
     company: "INSILLION",
     companyHref: "https://insillion.com",
     role: "Product Marketing & Management",
-    period: "Jan 2023 to Jul 2025",
+    period: "Feb 2023 to Jul 2025",
     points: [
       "Built predictive fit/gap models assessing market risk, competition, and adoption trends to inform global expansion strategy and product-market fit.",
       "Helped develop an end-to-end Go-to-Market strategy for USA expansion, including customer acquisition planning, detailed market research, and strategic partnership development.",
@@ -58,7 +58,7 @@ const experiences: Experience[] = [
     company: "Anheuser-Busch InBev",
     companyHref: "https://www.anheuser-busch.com",
     role: "Research Analyst",
-    period: "May 2021 to Jan 2022",
+    period: "Aug 2021 to Jan 2022",
     points: [
       "Identified critical internal workflow inefficiencies within the Beer-Garage division and delivered data-driven improvements that optimized operational throughput.",
       "Crafted comprehensive 3-year, research-driven strategic plans to guide long-term business priorities and capitalize on emerging global market trends.",

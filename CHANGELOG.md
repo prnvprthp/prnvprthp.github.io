@@ -9,6 +9,14 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.2.1 · *26 Dec 2026*
+
+### Changed
+- Corrected two start dates on the Experience page: INSILLION is Feb 2023 and
+  Anheuser-Busch InBev is Aug 2021. The downloadable resume matches.
+
+---
+
 ## 1.2.0 · *12 Nov 2026*
 
 ### Changed
