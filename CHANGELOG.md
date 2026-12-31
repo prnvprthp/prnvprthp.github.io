@@ -9,6 +9,14 @@ entry, bumped alongside `lib/version.ts` and `package.json`.
 
 ---
 
+## 1.4.0 · *31 Dec 2026*
+
+### Added
+- Screenshots on the Lift, Squawk, Faraway and Abode cards.
+- Spent and Tankful are full cards with a "Beta" label, linking to the apps.
+
+---
+
 ## 1.3.3 · *27 Dec 2026*
 
 ### Fixed

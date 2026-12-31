@@ -19,6 +19,8 @@ type AppItem = {
   href: string;
   cta: string;
   comingSoon?: boolean;
+  /** Released, but still being finished. */
+  beta?: boolean;
 };
 
 type UpcomingItem = {
@@ -126,6 +128,30 @@ const apps: AppItem[] = [
     href: "https://abode-home.vercel.app",
     cta: "VISIT SITE",
   },
+  {
+    title: "Spent",
+    slug: "spent",
+    icon: ReceiptText,
+    art: "/app-icons/spent.svg",
+    beta: true,
+    tag: "Personal Finance · Budgeting · Bill Splitting",
+    description:
+      "Tracks where the money went, and works out who owes who. Reads bank and card statements directly, sorts the spending, and turns any line into a split, with one running balance per person.",
+    href: "https://spent-bucks.vercel.app",
+    cta: "VISIT SITE",
+  },
+  {
+    title: "Tankful",
+    slug: "tankful",
+    icon: Fuel,
+    art: "/app-icons/tankful.svg",
+    beta: true,
+    tag: "Road Trips · Route Planning · Fuel Costs",
+    description:
+      "Works out where to stop for gas on a road trip and how much to buy at each one. Plans around preferred brands, keeps a comfortable reserve in the tank, and hands the finished route to Google Maps.",
+    href: "https://tankful-trip.vercel.app",
+    cta: "VISIT SITE",
+  },
 ];
 
 /** Not released yet. Each links to its page on the Potato Projects hub. */
@@ -133,8 +159,6 @@ const upcoming: UpcomingItem[] = [
   { title: "Storied", slug: "storied", icon: BookOpen, description: "A gentle way to capture a life story, one question at a time." },
   { title: "Kept", slug: "kept", icon: NotebookPen, description: "A calm, private journal, written by hand or by keyboard." },
   { title: "Turnstile", slug: "turnstile", icon: TrainFront, description: "Live trains gliding across a clean transit diagram in the menu bar." },
-  { title: "Tankful", slug: "tankful", icon: Fuel, description: "Where to stop for gas on a road trip, and how much to buy at each one." },
-  { title: "Spent", slug: "spent", icon: ReceiptText, description: "Tracks where the money went, and works out who owes who." },
 ];
 
 const creativeItems: CreativeItem[] = [
@@ -269,6 +293,11 @@ export function InterestsClient({ imagesBySlug }: { imagesBySlug: Record<string,
                       <h3 className="text-base font-bold text-foreground group-hover:text-secondary-accent transition-colors">
                         {item.title}
                       </h3>
+                      {item.beta && (
+                        <span className="shrink-0 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border border-accent/30 text-accent">
+                          Beta
+                        </span>
+                      )}
                     </div>
                     <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-3">
                       {item.tag}
